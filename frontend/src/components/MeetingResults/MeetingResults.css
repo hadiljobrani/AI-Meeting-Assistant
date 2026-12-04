@@ -1,0 +1,16 @@
+.results h2 { margin: 0 0 14px; font-size: 22px; }
+.tabs { display: flex; background: #f1efff; border-radius: 10px; }
+.tab { flex: 1; padding: 10px; text-align: center; font-weight: 500; }
+.tab.active {
+ color: #5b3fd9;
+ font-weight: 700;
+ border-bottom: 3px solid #5b3fd9;
+}
+.summary {
+ margin-top: 12px;
+ padding: 16px 20px;
+ background: #ebe8ff;
+ border-radius: 12px;
+}
+.summary h3 { margin: 0 0 6px; }
+.summary p { margin: 0; }
