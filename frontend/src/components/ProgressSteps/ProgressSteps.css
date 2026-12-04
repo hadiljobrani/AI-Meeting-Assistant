@@ -1,0 +1,25 @@
+.steps {
+ display: flex;
+ justify-content: space-around;
+ align-items: center;
+ margin-bottom: 18px;
+ padding: 16px;
+ background: #e9e6ff;
+ border-radius: 14px;
+}
+.step-wrap { display: flex; align-items: center; gap: 40px; }
+.step { display: flex; align-items: center; gap: 10px; }
+.step-num {
+ width: 34px;
+ height: 34px;
+ display: grid;
+ place-items: center;
+ border-radius: 50%;
+ background: #5b3fd9;
+ color: #fff;
+ font-weight: 700;
+}
+.step-icon { font-size: 26px; color: #5b3fd9; }
+.step div { display: flex; flex-direction: column; }
+.step small { color: #4b5563; }
+.step-arrow { font-size: 20px; color: #5b3fd9; }
