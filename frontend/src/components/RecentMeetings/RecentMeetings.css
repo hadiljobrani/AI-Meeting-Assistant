@@ -1,0 +1,19 @@
+recent-head { display: flex; justify-content: space-between; align-items: center; }
+.recent-head h2 { margin: 0; font-size: 20px; }
+.see-all { color: #4338ca; font-weight: 600; }
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #e3e0fa;
+  border-radius: 12px;
+}
+.recent-title { margin-right: 20px; font-weight: 500; }
+.tag { padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.tag.blue   { background: #dbeafe; color: #1d4ed8; }
+.tag.green  { background: #d1fae5; color: #047857; }
+.tag.orange { background: #ffedd5; color: #c2410c; }
+.chevron { margin-left: auto; font-size: 20px; }
