@@ -1,0 +1,16 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.header h1 { margin: 0; font-size: 30px; color: #111827; }
+.header h1 span { color: #5b21b6; }
+.header p { margin: 6px 0 0; color: #4338ca; }
+.header-date {
+  padding: 10px 16px;
+  background: #fff;
+  border: 1px solid #e0defa;
+  border-radius: 12px;
+  font-weight: 600;
+}
