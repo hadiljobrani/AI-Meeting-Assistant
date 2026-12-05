@@ -1,29 +1,18 @@
-from pydantic import BaseModel
-class Task(BaseModel):
-    task: str
-    responsible: str = "Non précisé"
-    deadline: str = "Non précisé"
-class Analysis(BaseModel):
-    """Le formulaire que le LLM doit remplir."""
-    summary: str
-    participants: list[str] = []
-    decisions: list[str] = []
-    tasks: list[Task] = []
-class MeetingOut(BaseModel):
-    """Ce que l'API renvoie pour une réunion complète."""
-    id: int
-    title: str
-    date: str
-    language: str
-    transcript: str
-    summary: str
-    participants: list[str]
-    decisions: list[str]
-    tasks: list[Task]
-class MeetingListItem(BaseModel):
-    """Ce que l'API renvoie pour la liste « Réunions récentes »."""
-    id: int
-    title: str
-    date: str
-    nb_decisions: int
-    nb_tasks: int
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+AUDIO_DIR = BASE_DIR / "storage" / "audio"
+DB_PATH = BASE_DIR / "data" / "meetings.db"
+
+WHISPER_MODEL = os.getenv("WHISPER_MODEL", "small")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.1:8b")
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
+
+MAX_AUDIO_MB = 25
+
+AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
