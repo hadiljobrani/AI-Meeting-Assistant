@@ -1,6 +1,18 @@
+import av
 from faster_whisper import WhisperModel
 
 from app.config import WHISPER_MODEL
+
+# Compatibilité av 19 : on retire l'option metadata_errors que faster-whisper envoie
+_orig_open = av.open
+
+
+def _open_compat(*args, **kwargs):
+    kwargs.pop("metadata_errors", None)
+    return _orig_open(*args, **kwargs)
+
+
+av.open = _open_compat
 
 _model = None
 

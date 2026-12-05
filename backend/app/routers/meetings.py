@@ -70,4 +70,4 @@ def get_meeting(meeting_id: int):
     meeting = database.get_meeting(meeting_id)
     if meeting is None:
         raise HTTPException(404, "Réunion introuvable")
-    return meetin
+    return meeting

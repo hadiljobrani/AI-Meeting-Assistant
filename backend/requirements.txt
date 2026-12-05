@@ -1,7 +1,8 @@
 fastapi
 uvicorn[standard]
 python-multipart
-faster-whisper
+faster-whisper==1.2.1
+av==19.0.2
 ollama
 python-dotenv
 pydantic
