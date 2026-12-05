@@ -1,7 +1,9 @@
-recent-head { display: flex; justify-content: space-between; align-items: center; }
-.recent-head h2 { margin: 0; font-size: 20px; }
-.see-all { color: #4338ca; font-weight: 600; }
+.recent-head { display: flex; justify-content: space-between; align-items: center; }
+.recent-head h2 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+.see-all { border: none; background: transparent; color: #4338ca; font: inherit; cursor: pointer; }
+.recent-error { color: #b91c1c; }
 .recent-item {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -10,10 +12,14 @@ recent-head { display: flex; justify-content: space-between; align-items: center
   background: #fff;
   border: 1px solid #e3e0fa;
   border-radius: 12px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.recent-title { margin-right: 20px; font-weight: 500; }
+.recent-item:hover { border-color: #5b3fd9; }
+.recent-title { margin-right: 20px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
 .tag { padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-.tag.blue   { background: #dbeafe; color: #1d4ed8; }
-.tag.green  { background: #d1fae5; color: #047857; }
+.tag.blue { background: #dbeafe; color: #1d4ed8; }
+.tag.green { background: #d1fae5; color: #047857; }
 .tag.orange { background: #ffedd5; color: #c2410c; }
-.chevron { margin-left: auto; font-size: 20px; }
+.chevron { margin-left: auto; }
