@@ -5,3 +5,4 @@ faster-whisper
 ollama
 python-dotenv
 pydantic
+chromadb
