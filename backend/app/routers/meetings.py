@@ -1,14 +1,22 @@
 import shutil
 import uuid
 from pathlib import Path
+
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi.responses import Response
+
 from app import database
 from app.config import AUDIO_DIR, MAX_AUDIO_MB
 from app.schemas import MeetingListItem, MeetingOut
+from app.services.pdf_report import build_pdf
 from app.services.summarizer import analyze
 from app.services.transcription import transcribe
+
 router = APIRouter(prefix="/meetings", tags=["Réunions"])
+
 ALLOWED_EXTENSIONS = {".mp3", ".wav", ".m4a", ".webm"}
+
+
 @router.post("", response_model=MeetingOut)
 def create_meeting(
     title: str = Form(...),
@@ -26,10 +34,12 @@ def create_meeting(
     if audio_path.stat().st_size > MAX_AUDIO_MB * 1024 * 1024:
         audio_path.unlink()
         raise HTTPException(413, f"Fichier trop lourd (limite {MAX_AUDIO_MB} Mo)")
+
     # 2. Audio -> texte (Whisper)
     transcription = transcribe(str(audio_path), language)
     if not transcription["text"].strip():
         raise HTTPException(422, "Aucune parole détectée dans cet audio")
+
     # 3. Texte -> compte rendu (Ollama)
     try:
         analysis = analyze(transcription["text"])
@@ -37,6 +47,7 @@ def create_meeting(
         raise HTTPException(503, "Ollama ne répond pas : lance l'application Ollama")
     except ValueError:
         raise HTTPException(502, "Ollama a renvoyé une réponse inexploitable")
+
     # 4. Sauvegarde (SQLite)
     meeting_id = database.save_meeting(
         {
@@ -53,6 +64,8 @@ def create_meeting(
         }
     )
     return database.get_meeting(meeting_id)
+
+
 @router.get("", response_model=list[MeetingListItem])
 def list_meetings():
     return [
@@ -63,11 +76,27 @@ def list_meetings():
             "nb_decisions": len(m["decisions"]),
             "nb_tasks": len(m["tasks"]),
         }
-  for m in database.list_meetings()
+        for m in database.list_meetings()
     ]
+
+
 @router.get("/{meeting_id}", response_model=MeetingOut)
 def get_meeting(meeting_id: int):
     meeting = database.get_meeting(meeting_id)
     if meeting is None:
         raise HTTPException(404, "Réunion introuvable")
     return meeting
+
+
+@router.get("/{meeting_id}/pdf")
+def meeting_pdf(meeting_id: int):
+    meeting = database.get_meeting(meeting_id)
+    if meeting is None:
+        raise HTTPException(404, "Réunion introuvable")
+    return Response(
+        content=build_pdf(meeting),
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="compte-rendu-{meeting_id}.pdf"'
+        },
+    )
