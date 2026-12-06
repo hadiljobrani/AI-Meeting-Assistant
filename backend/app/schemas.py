@@ -1,14 +1,15 @@
 from pydantic import BaseModel
 class Task(BaseModel):
+    """Une tâche détectée dans la réunion."""
     task: str
-    responsible: str = "Non précisé"
-    deadline: str = "Non précisé"
+    responsible: str
+    deadline: str
 class Analysis(BaseModel):
-    """Le formulaire que le LLM doit remplir."""
+    """Le formulaire que le LLM doit remplir (tous les champs sont obligatoires)."""
     summary: str
-    participants: list[str] = []
-    decisions: list[str] = []
-    tasks: list[Task] = []
+    participants: list[str]
+    decisions: list[str]
+    tasks: list[Task]
 class MeetingOut(BaseModel):
     """Ce que l'API renvoie pour une réunion complète."""
     id: int
