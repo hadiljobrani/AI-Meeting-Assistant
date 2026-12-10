@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BarChart3, FileText, CheckCheck, ListChecks, AudioLines } from 'lucide-react'
 import './MeetingResults.css'
+import PdfButton from '../PdfButton/PdfButton'
 
 const tabs = [
   { name: 'Résumé', Icon: FileText },
@@ -60,6 +61,8 @@ function MeetingResults({ meeting }) {
         <h3>{meeting ? `${activeTab} : ${meeting.title}` : 'Résumé de la réunion'}</h3>
         {renderContent()}
       </div>
+      {meeting && <PdfButton meetingId={meeting.id} />}
+
     </section>
   )
 }
