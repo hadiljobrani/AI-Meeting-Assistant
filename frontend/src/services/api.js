@@ -44,3 +44,7 @@ export function askQuestion(question) {
     body: JSON.stringify({ question }),
   })
 }
+// GET /meetings/{id}/pdf : adresse du PDF
+export function getPdfUrl(id) {
+  return `${API_URL}/meetings/${id}/pdf`
+}
