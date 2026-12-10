@@ -61,7 +61,7 @@ function MeetingResults({ meeting }) {
         <h3>{meeting ? `${activeTab} : ${meeting.title}` : 'Résumé de la réunion'}</h3>
         {renderContent()}
       </div>
-      {meeting && <PdfButton meetingId={meeting.id} />}
+      <PdfButton meetingId={meeting?.id} />
 
     </section>
   )
