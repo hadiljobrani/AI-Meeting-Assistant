@@ -1,0 +1,10 @@
+.pdf-button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #5b3fd9;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
