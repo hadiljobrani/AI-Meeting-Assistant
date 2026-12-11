@@ -110,7 +110,87 @@ La transcription fonctionne par **inférence** : l'application transmet le fichi
 Le paramètre `INT8` permet de réduire l'utilisation de la mémoire et d'adapter l'exécution du modèle à notre environnement CPU.
 
 
+### 5.2 Génération du compte rendu
 
+Après la transcription audio réalisée avec Whisper, notre application utilise un modèle de langage (LLM) via **Ollama** pour transformer le texte obtenu en un compte rendu de réunion structuré.
+
+#### 1. Technologies et modèles utilisés
+
+- **Modèle de langage (LLM) :** Llama 3.2:1b.
+- **Outil d'exécution du modèle :** Ollama, permet d'exécuter le modèle de langage localement et de communiquer avec lui.
+- **Bibliothèque Python :** Pydantic, utilisée pour valider et structurer les données.
+- **Langage de programmation :** Python, utilisé pour développer la fonctionnalité de génération du compte rendu.
+
+#### 2. Fonctionnement du modèle Llama dans notre application
+
+À partir de la transcription reçue, le modèle Llama effectue plusieurs opérations internes pour analyser le texte et générer le compte rendu.
+
+**1. Tokenisation (Tokenization)**
+
+Le tokenizer de Llama découpe le texte de la transcription et les instructions en unités appelées tokens.
+
+**2. Transformation en représentations vectorielles (Embeddings)**
+
+Les tokens sont transformés en représentations numériques permettant au modèle de traiter le texte et de comprendre les relations entre les différents éléments du contexte.
+
+**3. Analyse de la transcription**
+
+Le modèle reçoit deux messages transmis par notre application à travers `ollama.chat()` :
+
+- **System prompt :** contient les instructions et les règles à respecter.
+- **User prompt :** contient la transcription de la réunion à analyser.
+
+**4. Génération du compte rendu**
+
+En tenant compte de la transcription et des instructions, Llama génère progressivement les informations demandées : résumé, participants, décisions et tâches.
+
+#### 3. Méthode utilisée : Prompt Engineering
+
+Nous avons défini un prompt système (`SYSTEM_PROMPT`) contenant des instructions précises pour guider le modèle dans la génération du compte rendu.
+
+Le modèle doit extraire les informations suivantes :
+
+- **Résumé :** synthèse de la réunion en 3 à 5 phrases reformulées.
+- **Participants :** personnes citées dans la transcription.
+- **Décisions :** décisions réellement prises pendant la réunion.
+- **Tâches :** actions à réaliser, avec leur responsable et leur échéance.
+
+Des règles sont également définies pour éviter les informations inventées. Lorsqu'un responsable ou une échéance n'est pas mentionné, la valeur « Non précisé » est utilisée.
+
+#### 4. Génération et validation du résultat
+
+La réponse du modèle est générée au format JSON en respectant le schéma défini par `Analysis.model_json_schema()`.
+
+Ce schéma, défini avec Pydantic dans `schemas.py`, contient les champs suivants :
+
+- `summary` : chaîne de caractères.
+- `participants` : liste de chaînes de caractères.
+- `decisions` : liste de chaînes de caractères.
+- `tasks` : liste d'objets contenant `task`, `responsible` et `deadline`.
+
+La réponse est ensuite validée avec `Analysis.model_validate_json()` afin de vérifier sa conformité avec la structure attendue.
+
+Enfin, les champs responsables et échéances sont nettoyés. Les valeurs vides sont remplacées par « Non précisé ».
+
+#### 5. Paramètres de génération
+
+Les paramètres utilisés dans l'appel à Ollama sont :
+
+| Paramètre | Valeur | Fonction |
+|---|---|---|
+| Temperature | 0 | Réduit la variabilité de la génération |
+| num_ctx | 4096 | Définit la taille du contexte disponible |
+| num_predict | 1000 | Limite le nombre de tokens générés |
+
+#### 6. Gestion des langues
+
+L'application prend en charge trois langues pour la génération du compte rendu : français, anglais et arabe.
+
+#### 7. Limites
+
+La qualité du compte rendu dépend de la qualité de la transcription fournie au modèle. Des erreurs de transcription peuvent entraîner des erreurs dans le résumé ou l'extraction des décisions et des tâches.
+
+Le modèle peut également omettre ou mal interpréter certaines informations malgré les instructions du prompt. La validation Pydantic garantit la structure des données, mais ne garantit pas l'exactitude de leur contenu.
 
 ### 5.3 Système RAG (Retrieval-Augmented Generation)
 
