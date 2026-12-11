@@ -42,7 +42,7 @@ def create_meeting(
 
     # 3. Texte -> compte rendu (Ollama)
     try:
-        analysis = analyze(transcription["text"])
+         analysis = analyze(transcription["text"], language)
     except ConnectionError:
         raise HTTPException(503, "Ollama ne répond pas : lance l'application Ollama")
     except ValueError:
